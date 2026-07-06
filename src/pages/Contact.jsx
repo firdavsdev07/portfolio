@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle, AlertCircle } from "lucide-react";
+import { Mail, MapPin, Send, Github, Linkedin, CheckCircle, AlertCircle } from "lucide-react";
 import { personalInfo, socialLinks } from "../data/personalData";
 
 const iconMap = { Github, Linkedin, Send, Mail };
-const cell = "rounded-2xl border border-zinc-800/50 bg-zinc-900/25";
+const cell = "rounded-3xl border border-white/[0.03] bg-white/[0.015] backdrop-blur-xl hover:border-orange-500/15 shadow-[0_8px_30px_rgb(0,0,0,0.5)] transition-all duration-500 hover:shadow-[0_8px_30px_rgba(249,115,22,0.04)]";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -49,6 +48,7 @@ const Contact = () => {
       );
       if (res.ok) {
         setStatus("success");
+        window.dispatchEvent(new CustomEvent("contact-success"));
         setForm({ name: "", email: "", message: "" });
         setTimeout(() => setStatus(null), 5000);
       } else {
@@ -62,85 +62,71 @@ const Contact = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Contact — {personalInfo.name}</title>
-        <meta name="description" content={`Get in touch with ${personalInfo.name}`} />
-      </Helmet>
 
-      <div className="max-w-5xl mx-auto px-6 pt-24 pb-20 space-y-3">
 
-        {/* Header */}
+      <div className="max-w-7xl mx-auto px-6 pt-28 pb-20 space-y-4 relative z-10">
+
+        {/* Header bento */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`${cell} p-8 md:p-10`}
+          transition={{ duration: 0.5 }}
+          className={`${cell} p-8 md:p-12`}
         >
-          <p className="text-xs text-zinc-600 uppercase tracking-widest font-medium mb-5">
-            Contact
+          <p className="text-xs text-orange-400 font-mono uppercase tracking-widest font-semibold mb-3">
+            Inquiries
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
+          <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight">
             Get in Touch
           </h1>
-          <p className="text-zinc-500 text-sm leading-7 mt-4 max-w-md">
-            Have a project in mind or want to work together? I typically respond within 24 hours.
+          <p className="text-slate-400 text-sm leading-relaxed mt-4 max-w-xl font-light">
+            Have a project in mind or want to collaborate? Fill out the form, and I'll typically respond within 24 hours.
           </p>
         </motion.div>
 
         {/* Content grid */}
-        <div className="grid lg:grid-cols-2 gap-3">
+        <div className="grid lg:grid-cols-2 gap-4">
 
-          {/* Info */}
+          {/* Info Details */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
+            transition={{ delay: 0.08, duration: 0.5 }}
             className={`${cell} p-8 flex flex-col justify-between`}
           >
-            <div className="space-y-4">
+            <div className="space-y-6">
+              {/* Email */}
               <a
                 href={`mailto:${personalInfo.email}`}
                 className="flex items-center gap-4 group"
               >
-                <div className="w-10 h-10 rounded-xl border border-zinc-800 flex items-center justify-center group-hover:border-zinc-600 transition-colors flex-shrink-0">
-                  <Mail size={15} className="text-zinc-500" />
+                <div className="w-12 h-12 rounded-2xl bg-white/[0.01] border border-white/[0.04] flex items-center justify-center group-hover:border-orange-400/30 group-hover:bg-orange-500/10 transition-all duration-300 flex-shrink-0">
+                  <Mail size={16} className="text-slate-400 group-hover:text-orange-400 transition-colors" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-zinc-600 mb-0.5">Email</p>
-                  <p className="text-zinc-300 text-sm group-hover:text-white transition-colors break-all">
+                  <p className="text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-0.5">Email</p>
+                  <p className="text-slate-300 text-sm group-hover:text-white transition-colors break-all font-light">
                     {personalInfo.email}
                   </p>
                 </div>
               </a>
 
-              <a
-                href={`tel:${personalInfo.phone}`}
-                className="flex items-center gap-4 group"
-              >
-                <div className="w-10 h-10 rounded-xl border border-zinc-800 flex items-center justify-center group-hover:border-zinc-600 transition-colors flex-shrink-0">
-                  <Phone size={15} className="text-zinc-500" />
-                </div>
-                <div>
-                  <p className="text-xs text-zinc-600 mb-0.5">Phone</p>
-                  <p className="text-zinc-300 text-sm group-hover:text-white transition-colors">
-                    {personalInfo.phone}
-                  </p>
-                </div>
-              </a>
-
+              {/* Location */}
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl border border-zinc-800 flex items-center justify-center flex-shrink-0">
-                  <MapPin size={15} className="text-zinc-500" />
+                <div className="w-12 h-12 rounded-2xl bg-white/[0.01] border border-white/[0.04] flex items-center justify-center flex-shrink-0">
+                  <MapPin size={16} className="text-slate-400" />
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-600 mb-0.5">Location</p>
-                  <p className="text-zinc-300 text-sm">{personalInfo.location}</p>
+                  <p className="text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-0.5">Location</p>
+                  <p className="text-slate-300 text-sm font-light">{personalInfo.location}</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-zinc-800/60">
-              <p className="text-xs text-zinc-600 uppercase tracking-widest font-medium mb-4">
-                Socials
+            {/* Social Links */}
+            <div className="mt-12 pt-8 border-t border-white/[0.03]">
+              <p className="text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-4">
+                Social accounts
               </p>
               <div className="flex gap-2.5">
                 {socialLinks.map((s) => {
@@ -152,9 +138,9 @@ const Contact = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.name}
-                      className="w-9 h-9 rounded-xl border border-zinc-800 flex items-center justify-center text-zinc-600 hover:text-white hover:border-zinc-600 transition-colors"
+                      className="w-10 h-10 rounded-xl bg-white/[0.01] border border-white/[0.03] flex items-center justify-center text-slate-500 hover:text-white hover:border-white/10 transition-all duration-300 hover:scale-105"
                     >
-                      <Icon size={15} />
+                      <Icon size={16} />
                     </a>
                   );
                 })}
@@ -162,29 +148,31 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Form */}
+          {/* Form wrapper */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12 }}
+            transition={{ delay: 0.12, duration: 0.5 }}
             className={`${cell} p-8`}
           >
+            {/* Status alerts */}
             {status === "success" && (
-              <div className="flex items-center gap-2 p-3 mb-5 rounded-xl border border-emerald-800/50 text-emerald-400 text-sm bg-emerald-950/20">
-                <CheckCircle size={14} />
-                Message sent successfully!
+              <div className="flex items-center gap-2.5 p-4 mb-6 rounded-xl border border-amber-500/20 text-amber-400 text-sm bg-amber-950/10 backdrop-blur-md">
+                <CheckCircle size={15} />
+                Message delivered successfully!
               </div>
             )}
             {status === "error" && (
-              <div className="flex items-center gap-2 p-3 mb-5 rounded-xl border border-red-900/50 text-red-400 text-sm">
-                <AlertCircle size={14} />
-                Failed to send. Please try again.
+              <div className="flex items-center gap-2.5 p-4 mb-6 rounded-xl border border-red-500/20 text-red-400 text-sm bg-red-950/10 backdrop-blur-md">
+                <AlertCircle size={15} />
+                Delivery failed. Please try again.
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Name */}
               <div>
-                <label className="block text-xs text-zinc-600 uppercase tracking-widest mb-2">
+                <label className="block text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-2">
                   Name
                 </label>
                 <input
@@ -192,18 +180,19 @@ const Contact = () => {
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  placeholder="Your name"
-                  className={`w-full px-4 py-3 rounded-xl bg-zinc-900/50 border text-white text-sm placeholder-zinc-700 focus:outline-none focus:border-zinc-600 transition-colors ${
-                    errors.name ? "border-red-800" : "border-zinc-800"
+                  placeholder="John Doe"
+                  className={`w-full px-4 py-3.5 rounded-xl bg-white/[0.01] border text-white text-sm placeholder-slate-600 focus:outline-none focus:border-orange-500/40 focus:bg-white/[0.02] focus:shadow-[0_0_12px_rgba(249,115,22,0.05)] transition-all ${
+                    errors.name ? "border-red-500/40" : "border-white/[0.04]"
                   }`}
                 />
                 {errors.name && (
-                  <p className="text-red-500 text-xs mt-1">{errors.name}</p>
+                  <p className="text-red-500 text-xs mt-1 font-mono">{errors.name}</p>
                 )}
               </div>
 
+              {/* Email */}
               <div>
-                <label className="block text-xs text-zinc-600 uppercase tracking-widest mb-2">
+                <label className="block text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-2">
                   Email
                 </label>
                 <input
@@ -211,53 +200,55 @@ const Contact = () => {
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="your@email.com"
-                  className={`w-full px-4 py-3 rounded-xl bg-zinc-900/50 border text-white text-sm placeholder-zinc-700 focus:outline-none focus:border-zinc-600 transition-colors ${
-                    errors.email ? "border-red-800" : "border-zinc-800"
+                  placeholder="john@example.com"
+                  className={`w-full px-4 py-3.5 rounded-xl bg-white/[0.01] border text-white text-sm placeholder-slate-600 focus:outline-none focus:border-orange-500/40 focus:bg-white/[0.02] focus:shadow-[0_0_12px_rgba(249,115,22,0.05)] transition-all ${
+                    errors.email ? "border-red-500/40" : "border-white/[0.04]"
                   }`}
                 />
                 {errors.email && (
-                  <p className="text-red-500 text-xs mt-1">{errors.email}</p>
+                  <p className="text-red-500 text-xs mt-1 font-mono">{errors.email}</p>
                 )}
               </div>
 
+              {/* Message */}
               <div>
-                <label className="block text-xs text-zinc-600 uppercase tracking-widest mb-2">
+                <label className="block text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-2">
                   Message
                 </label>
                 <textarea
                   name="message"
-                  rows={5}
+                  rows={4}
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your project..."
+                  placeholder="Describe your project details..."
                   maxLength={500}
-                  className={`w-full px-4 py-3 rounded-xl bg-zinc-900/50 border text-white text-sm placeholder-zinc-700 focus:outline-none focus:border-zinc-600 transition-colors resize-none ${
-                    errors.message ? "border-red-800" : "border-zinc-800"
+                  className={`w-full px-4 py-3.5 rounded-xl bg-white/[0.01] border text-white text-sm placeholder-slate-600 focus:outline-none focus:border-orange-500/40 focus:bg-white/[0.02] focus:shadow-[0_0_12px_rgba(249,115,22,0.05)] transition-all resize-none ${
+                    errors.message ? "border-red-500/40" : "border-white/[0.04]"
                   }`}
                 />
                 <div className="flex justify-between mt-1">
                   <span>
                     {errors.message && (
-                      <p className="text-red-500 text-xs">{errors.message}</p>
+                      <p className="text-red-500 text-xs font-mono">{errors.message}</p>
                     )}
                   </span>
-                  <p className="text-zinc-700 text-xs">{form.message.length}/500</p>
+                  <p className="text-slate-600 text-[10px] font-mono">{form.message.length}/500</p>
                 </div>
               </div>
 
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
+                className={`w-full py-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
                   submitting
-                    ? "bg-zinc-800 text-zinc-600 cursor-not-allowed"
-                    : "bg-white text-black hover:bg-zinc-100"
+                    ? "bg-white/5 border border-white/5 text-slate-500 cursor-not-allowed"
+                    : "bg-gradient-to-r from-orange-500 to-amber-400 text-black hover:scale-[1.01] hover:shadow-[0_4px_20px_rgba(249,115,22,0.2)] font-bold cursor-pointer"
                 }`}
               >
                 {submitting ? (
                   <>
-                    <div className="w-3.5 h-3.5 border-2 border-zinc-600 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-3.5 h-3.5 border-2 border-slate-600 border-t-transparent rounded-full animate-spin" />
                     Sending...
                   </>
                 ) : (

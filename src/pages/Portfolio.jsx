@@ -1,123 +1,173 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Helmet } from "react-helmet-async";
-import { ArrowUpRight, Github } from "lucide-react";
-import { personalInfo, projects, seo } from "../data/personalData";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
+import { personalInfo, projects } from "../data/personalData";
 
-const ProjectRow = ({ p, i }) => {
+const cell = "rounded-3xl border border-white/[0.03] bg-white/[0.015] backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.5)] transition-all duration-500 hover:shadow-[0_8px_30px_rgba(249,115,22,0.02)]";
+
+const Portfolio = () => {
+  const [active, setActive] = useState(0);
   const [imgErr, setImgErr] = useState(false);
-  const num = String(i + 1).padStart(2, "0");
+
+  const nextSlide = () => {
+    setImgErr(false);
+    setActive((prev) => (prev + 1) % projects.length);
+  };
+
+  const prevSlide = () => {
+    setImgErr(false);
+    setActive((prev) => (prev - 1 + projects.length) % projects.length);
+  };
+
+  const current = projects[active];
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: i * 0.07 }}
-      viewport={{ once: true }}
-      className="group grid lg:grid-cols-[64px_1fr_280px] gap-6 lg:gap-10 py-12 border-b border-zinc-800/50 items-start"
-    >
-      {/* Number */}
-      <span className="hidden lg:block text-5xl font-bold text-zinc-800 group-hover:text-zinc-700 transition-colors leading-none select-none pt-1">
-        {num}
-      </span>
+    <>
+      <div className="max-w-7xl mx-auto px-6 pt-28 pb-20 relative z-10">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-xl mb-12"
+        >
+          <p className="text-xs text-orange-400 font-mono uppercase tracking-widest font-semibold mb-3">
+            Selected Works
+          </p>
+          <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight">
+            Projects Portfolio
+          </h1>
+          <p className="text-slate-400 mt-4 text-base leading-relaxed font-light">
+            Production web applications built end-to-end — from database architecture and API design to frontend deployment.
+          </p>
+        </motion.div>
 
-      {/* Info */}
-      <div>
-        <div className="flex items-center gap-3 mb-1">
-          <span className="text-xs text-zinc-600 lg:hidden">{num}</span>
-          <h3 className="text-white text-xl font-semibold group-hover:text-emerald-400 transition-colors">
-            {p.title}
-          </h3>
-        </div>
-        <p className="text-zinc-500 text-sm leading-6 mt-2 max-w-lg">
-          {p.description}
-        </p>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-5">
-          {p.tech.map((t) => (
-            <span key={t} className="text-xs text-zinc-600 font-mono">
-              {t}
-            </span>
-          ))}
-        </div>
-        <div className="flex gap-5 mt-6">
-          {p.url && (
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${p.title}`}
-              className="flex items-center gap-1.5 text-zinc-400 text-sm hover:text-white transition-colors"
-            >
-              <ArrowUpRight size={14} />
-              Live site
-            </a>
-          )}
-          {p.github && (
-            <a
-              href={p.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${p.title} source`}
-              className="flex items-center gap-1.5 text-zinc-600 text-sm hover:text-white transition-colors"
-            >
-              <Github size={14} />
-              Source
-            </a>
-          )}
-        </div>
-      </div>
+        {/* Project Slider Container */}
+        <div className="relative mt-8">
+          <div className={`${cell} grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 p-6 md:p-10 min-h-[460px] items-stretch`}>
+            
+            {/* Left side - Visual Preview */}
+            <div className="relative aspect-video lg:aspect-auto w-full h-full min-h-[240px] lg:min-h-[340px] rounded-2xl overflow-hidden border border-white/[0.03] bg-white/[0.005]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.03 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  {current.image && !imgErr ? (
+                    <img
+                      src={current.image}
+                      alt={current.title}
+                      onError={() => setImgErr(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-white/[0.01]">
+                      <span className="text-6xl font-black text-slate-800 select-none">
+                        {current.title[0]}
+                      </span>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/80 via-transparent to-transparent pointer-events-none" />
+            </div>
 
-      {/* Image */}
-      <div className="rounded-xl border border-zinc-800/50 overflow-hidden bg-zinc-900/40 h-44 lg:h-36 flex-shrink-0">
-        {p.image && !imgErr ? (
-          <img
-            src={p.image}
-            alt={p.title}
-            loading="lazy"
-            onError={() => setImgErr(true)}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-4xl font-bold text-zinc-800 select-none">
-              {p.title[0]}
-            </span>
+            {/* Right side - Dynamic Details */}
+            <div className="flex flex-col justify-between h-full pt-2 lg:pt-0">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-[10px] text-orange-400 font-mono tracking-widest uppercase">
+                    Project {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                  </span>
+                </div>
+                
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <h3 className="text-white text-2xl md:text-3xl font-black tracking-tight mb-4">
+                      {current.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm md:text-base leading-relaxed font-light">
+                      {current.description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div>
+                {/* Tech Badges */}
+                <div className="flex flex-wrap gap-1.5 mt-8">
+                  {current.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="px-2.5 py-1.5 rounded-xl bg-white/[0.02] border border-white/[0.04] text-[10px] text-slate-400 font-mono"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Footer buttons & Navigation controls */}
+                <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/[0.03]">
+                  <div className="flex items-center gap-4">
+                    {current.url && (
+                      <a
+                        href={current.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-slate-400 hover:text-white text-xs font-mono transition-colors"
+                      >
+                        <ArrowUpRight size={13} />
+                        Live site
+                      </a>
+                    )}
+                    {current.github && (
+                      <a
+                        href={current.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-slate-500 hover:text-white text-xs font-mono transition-colors"
+                      >
+                        <Github size={13} />
+                        Source
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Navigation Arrows */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={prevSlide}
+                      className="w-10 h-10 rounded-xl border border-white/[0.04] bg-white/[0.01] hover:border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer focus:outline-none"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      onClick={nextSlide}
+                      className="w-10 h-10 rounded-xl border border-white/[0.04] bg-white/[0.01] hover:border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer focus:outline-none"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </div>
-        )}
+        </div>
       </div>
-    </motion.article>
+    </>
   );
 };
-
-const Portfolio = () => (
-  <>
-    <Helmet>
-      <title>Work — {personalInfo.name}</title>
-      <meta name="description" content={`Projects by ${personalInfo.name}. ${seo.description}`} />
-    </Helmet>
-
-    <div className="max-w-5xl mx-auto px-6 pt-28 pb-20">
-      {/* Header */}
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <p className="text-xs text-zinc-600 uppercase tracking-widest font-medium mb-5">
-          Work
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-          Projects
-        </h1>
-        <p className="text-zinc-500 mt-4 text-sm leading-7 max-w-md">
-          Production applications built end-to-end — from architecture to deployment.
-        </p>
-      </motion.div>
-
-      {/* Project list */}
-      <div className="mt-12">
-        {projects.map((p, i) => (
-          <ProjectRow key={p.id} p={p} i={i} />
-        ))}
-      </div>
-    </div>
-  </>
-);
 
 export default Portfolio;

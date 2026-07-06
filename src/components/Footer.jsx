@@ -5,7 +5,7 @@ const iconMap = { Github, Linkedin, Send, Mail };
 
 const Footer = () => (
   <footer className="border-t border-zinc-800/40 mt-4">
-    <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p className="text-zinc-700 text-sm">
         © {new Date().getFullYear()} {personalInfo.name}
       </p>
