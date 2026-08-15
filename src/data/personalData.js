@@ -62,7 +62,7 @@ export const languages = [
 
 export const projects = [
   {
-    id: 6,
+    id: 1,
     title: "Nova 3D",
     url: "https://nova-3-d.vercel.app",
     github: null,
@@ -73,7 +73,7 @@ export const projects = [
     featured: true,
   },
   {
-    id: 1,
+    id: 2,
     title: "Biyron.uz",
     url: "https://biyron.uz",
     github: null,
@@ -84,7 +84,7 @@ export const projects = [
     featured: true,
   },
   {
-    id: 2,
+    id: 3,
     title: "Mrblackmaster CRM",
     url: "https://www.mrblackmaster.com",
     github: null,
@@ -106,7 +106,7 @@ export const projects = [
     featured: false,
   },
   {
-    id: 7,
+    id: 5,
     title: "PrismSync",
     url: "https://prismsync-web.vercel.app",
     github: null,
