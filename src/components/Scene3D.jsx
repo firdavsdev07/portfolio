@@ -126,20 +126,26 @@ function Sun({ scrollProgress, isMobile }) {
     ]);
 
     const group = sunRef.current.parent;
-    group.position.x = THREE.MathUtils.lerp(group.position.x, targetPos[0], 0.05);
-    group.position.y = THREE.MathUtils.lerp(group.position.y, targetPos[1], 0.05);
+    if (!isMobile) {
+      const targetParallaxX = targetPos[0] + state.pointer.x * 0.4;
+      const targetParallaxY = targetPos[1] + state.pointer.y * 0.3;
+      group.position.x = THREE.MathUtils.lerp(group.position.x, targetParallaxX, 0.05);
+      group.position.y = THREE.MathUtils.lerp(group.position.y, targetParallaxY, 0.05);
+      
+      // Gentle tilt based on mouse pointer
+      group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, state.pointer.y * 0.1, 0.05);
+      group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, state.pointer.x * 0.1, 0.05);
+    } else {
+      group.position.x = THREE.MathUtils.lerp(group.position.x, targetPos[0], 0.05);
+      group.position.y = THREE.MathUtils.lerp(group.position.y, targetPos[1], 0.05);
+    }
+    
     group.position.z = THREE.MathUtils.lerp(group.position.z, targetPos[2], 0.05);
     const s = THREE.MathUtils.lerp(group.scale.x, targetScale, 0.05);
     group.scale.setScalar(s);
 
-    // Slow rotation
+    // Slow continuous rotation
     sunRef.current.rotation.y += 0.002;
-
-    // Mouse parallax
-    if (!isMobile) {
-      group.position.x += state.pointer.x * 0.15;
-      group.position.y += state.pointer.y * 0.1;
-    }
   });
 
   return (

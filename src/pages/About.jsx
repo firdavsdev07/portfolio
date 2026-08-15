@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { personalInfo, experience, education, skills, languages, seo } from "../data/personalData";
+import GlowCard from "../components/GlowCard";
 
 const cell = "rounded-3xl border border-white/[0.03] bg-white/[0.015] backdrop-blur-xl hover:border-orange-500/15 shadow-[0_8px_30px_rgb(0,0,0,0.5)] transition-all duration-500 hover:shadow-[0_8px_30px_rgba(249,115,22,0.04)]";
 
@@ -16,11 +17,9 @@ const About = () => {
       <div className="max-w-7xl mx-auto px-6 pt-28 pb-20 space-y-4 relative z-10">
 
         {/* ── Top Bento: Bio Intro ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className={`${cell} p-8 md:p-12`}
+        <GlowCard
+          delay={0.05}
+          className="p-8 md:p-12"
         >
           <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 items-center">
             {/* Left Column: Bio Details */}
@@ -100,10 +99,10 @@ const About = () => {
               </svg>
             </div>
           </div>
-        </motion.div>
+        </GlowCard>
 
         {/* ── Experience with Premium Timeline ── */}
-        <motion.div {...fade(0)} className={`${cell} p-8 md:p-10`}>
+        <GlowCard className="p-8 md:p-10" delay={0.1}>
           <p className="text-xs text-orange-400 font-mono uppercase tracking-widest font-semibold mb-10">
             Work Experience
           </p>
@@ -137,12 +136,12 @@ const About = () => {
               </div>
             ))}
           </div>
-        </motion.div>
+        </GlowCard>
 
         {/* ── Education & Languages Bento Box ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Education */}
-          <motion.div {...fade(1)} className={`${cell} p-8`}>
+          <GlowCard className="p-8" delay={0.15}>
             <p className="text-xs text-orange-400 font-mono uppercase tracking-widest font-semibold mb-8">
               Education
             </p>
@@ -162,10 +161,10 @@ const About = () => {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </GlowCard>
 
           {/* Languages */}
-          <motion.div {...fade(2)} className={`${cell} p-8`}>
+          <GlowCard className="p-8" delay={0.2}>
             <p className="text-xs text-orange-400 font-mono uppercase tracking-widest font-semibold mb-8">
               Languages
             </p>
@@ -198,11 +197,11 @@ const About = () => {
                 );
               })}
             </div>
-          </motion.div>
+          </GlowCard>
         </div>
 
         {/* ── Skills Bento ── */}
-        <motion.div {...fade(3)} className={`${cell} p-8 md:p-10`}>
+        <GlowCard className="p-8 md:p-10" delay={0.25}>
           <p className="text-xs text-orange-400 font-mono uppercase tracking-widest font-semibold mb-8">
             Expertise
           </p>
@@ -231,7 +230,7 @@ const About = () => {
               </div>
             ))}
           </div>
-        </motion.div>
+        </GlowCard>
 
       </div>
     </>

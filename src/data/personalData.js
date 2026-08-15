@@ -46,7 +46,7 @@ export const education = [
 export const skills = [
   { category: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "SASS"] },
   { category: "Backend", items: ["NestJS", "Express.js", "Fastify"] },
-  { category: "AI & Agents", items: ["AI Agents", "LangChain", "OpenAI API", "LlamaIndex"] },
+  { category: "AI & Agents", items: ["AI Agents", "Claude Code", "Gemini API", "LangChain", "OpenAI API", "LlamaIndex"] },
   { category: "Language", items: ["TypeScript", "JavaScript", "Python"] },
   { category: "Databases", items: ["PostgreSQL", "MongoDB", "MySQL", "Redis"] },
   { category: "ORM / ODM", items: ["Prisma", "TypeORM", "Mongoose"] },
@@ -61,6 +61,17 @@ export const languages = [
 ];
 
 export const projects = [
+  {
+    id: 6,
+    title: "Nova 3D",
+    url: "https://nova-3-d.vercel.app",
+    github: null,
+    description:
+      "Interactive 3D vehicle showcase and study of motion. Features high-fidelity GLTF/GLB model rendering, dynamic lighting, and scroll-driven camera animations.",
+    tech: ["Three.js", "React Three Fiber", "Framer Motion", "WebGL"],
+    image: "/projects/nova.png",
+    featured: true,
+  },
   {
     id: 1,
     title: "Biyron.uz",
@@ -95,20 +106,9 @@ export const projects = [
     featured: false,
   },
   {
-    id: 6,
-    title: "Dokonect.uz",
-    url: "https://www.dokonect.uz",
-    github: null,
-    description:
-      "Business automation platform: agent-free sales, automatic order processing and full operational control. Built the backend API and server architecture.",
-    tech: ["NestJS", "React", "Flutter", "PostgreSQL"],
-    image: "/projects/dokonect.png",
-    featured: false,
-  },
-  {
     id: 7,
     title: "PrismSync",
-    url: "https://prismsync-web.vercel.app/",
+    url: "https://prismsync-web.vercel.app",
     github: null,
     description:
       "Open-source database migration tool that transfers data bidirectionally between PostgreSQL and MongoDB — built as a small side project and released publicly.",

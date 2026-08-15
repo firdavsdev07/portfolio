@@ -9,6 +9,7 @@ import {
   Download,
 } from "lucide-react";
 import { personalInfo, socialLinks, projects, seo } from "../data/personalData";
+import GlowCard from "../components/GlowCard";
 
 const iconMap = { Github, Linkedin, Send, Mail };
 const featured = projects.filter((p) => p.featured);
@@ -140,12 +141,7 @@ export default function Home() {
             {/* Right Column: Futuristic Space Bento Cards */}
             <div className="space-y-4">
               {/* Radar Card */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1, duration: 0.5 }}
-                className="rounded-3xl border border-white/[0.03] bg-white/[0.015] backdrop-blur-xl p-6 relative overflow-hidden group hover:border-orange-500/10 hover:shadow-[0_8px_30px_rgba(249,115,22,0.02)] transition-all duration-500"
-              >
+              <GlowCard className="p-6" delay={0.1}>
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-[10px] text-orange-400 font-mono tracking-widest uppercase">System Radar</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
@@ -165,15 +161,10 @@ export default function Home() {
                     <p className="text-slate-500 text-[10px] font-mono">Tashkent, UZ</p>
                   </div>
                 </div>
-              </motion.div>
+              </GlowCard>
 
               {/* Telemetry Logs Card */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="rounded-3xl border border-white/[0.03] bg-white/[0.015] backdrop-blur-xl p-6 relative overflow-hidden group hover:border-orange-500/10 hover:shadow-[0_8px_30px_rgba(249,115,22,0.02)] transition-all duration-500 text-left"
-              >
+              <GlowCard className="p-6 text-left" delay={0.2}>
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[10px] text-orange-400 font-mono tracking-widest uppercase">Telemetry Logs</span>
                   <span className="text-[9px] text-slate-600">v1.0.8</span>
@@ -184,15 +175,10 @@ export default function Home() {
                   <p className="text-sky-400/90">&gt; Orbiting 6 celestial spheres</p>
                   <p className="text-slate-500 animate-pulse">&gt; Calibrating asteroid flight path...</p>
                 </div>
-              </motion.div>
+              </GlowCard>
 
               {/* Core Constellation Tech */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="rounded-3xl border border-white/[0.03] bg-white/[0.015] backdrop-blur-xl p-6 relative overflow-hidden group hover:border-orange-500/10 hover:shadow-[0_8px_30px_rgba(249,115,22,0.02)] transition-all duration-500"
-              >
+              <GlowCard className="p-6" delay={0.3}>
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-[10px] text-orange-400 font-mono tracking-widest uppercase">Core Thrust</span>
                 </div>
@@ -203,7 +189,7 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </GlowCard>
             </div>
 
           </div>
@@ -235,13 +221,10 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {featured.map((p, i) => (
-              <motion.div
+              <GlowCard
                 key={p.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="rounded-3xl border border-white/[0.03] bg-white/[0.015] backdrop-blur-xl p-8 flex flex-col justify-between hover:border-orange-500/25 hover:shadow-[0_8px_30px_rgba(249,115,22,0.03)] transition-all duration-500 hover:scale-[1.01] group relative"
+                delay={i * 0.1}
+                className="p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -280,7 +263,7 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </GlowCard>
             ))}
           </div>
         </div>

@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Scene3D from "./components/Scene3D";
 import Preloader from "./components/Preloader";
+import CustomCursor from "./components/CustomCursor";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -15,6 +16,7 @@ function App() {
 
   return (
     <>
+      <CustomCursor />
       <AnimatePresence mode="wait">
         {loading && <Preloader onComplete={() => setLoading(false)} />}
       </AnimatePresence>
