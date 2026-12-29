@@ -1,7 +1,7 @@
 // Projects from firdavs-normurodov.vercel.app. Covers live in /public/img.
 // Optional fields (year, role, duration, challenge, features, results, gallery) render only when filled in.
 
-export type Category = 'AI' | 'Web Apps' | 'Dashboards' | '3D & Motion' | 'Open Source'
+export type Category = 'AI' | 'Dashboards' | '3D & Motion' | 'Open Source'
 
 export type Work = {
   slug: string
@@ -22,19 +22,49 @@ export type Work = {
   results?: { value: string; label: string }[]
 }
 
-export const CATEGORIES: ('All' | Category)[] = ['All', 'AI', 'Web Apps', 'Dashboards', '3D & Motion', 'Open Source']
+export const CATEGORIES: ('All' | Category)[] = ['All', 'AI', 'Dashboards', '3D & Motion', 'Open Source']
 
 export const WORKS: Work[] = [
   {
-    slug: 'biyron',
-    title: 'Biyron.uz',
-    category: 'AI',
-    tagline: 'AI-powered multilingual education platform.',
+    slug: 'vodiy-kafel',
+    title: 'Vodiy Kafel',
+    category: 'Dashboards',
+    tagline: 'Sales platform for a ceramic tile supplier.',
     summary:
-      'AI-powered multilingual education platform. Teachers enter a topic; AI generates complete lessons with audio narration, vocabulary, reading, writing exercises and tests. Integrated payment via Click and Payme.',
-    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'AI', 'Click', 'Payme'],
-    image: '/img/biyron.webp',
-    links: { live: 'https://biyron.uz' },
+      'A platform for a ceramic and porcelain tile business: a public catalogue site, an admin panel for staff with a separate cabinet for wholesale customers, and a single backend behind them.',
+    stack: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'TypeScript', 'GSAP'],
+    image: '/img/vodiykafel.webp',
+    gallery: [{ src: '/img/details/vodiykafel-categories.webp', alt: 'Category index on the public site' }],
+    links: { live: 'https://vodiykafel.uz' },
+    features: [
+      'Public catalogue in Uzbek, Russian and English',
+      'Role-based admin panel for products, stock, prices, orders and branches',
+      'Wholesale cabinet with its own login, pricing and order history',
+      'Branch-level and customer-specific pricing',
+      'Delivery cost calculation by branch, region and transport type',
+    ],
+  },
+  {
+    slug: 'waterfall-cottage',
+    title: 'Waterfall Cottage',
+    category: '3D & Motion',
+    tagline: 'Real-time 3D scene of a cottage by a waterfall.',
+    summary:
+      'An interactive Three.js scene: a log cabin, a waterfall, a pond and a forest, with materials baked in Blender and custom GLSL shaders. Orbit the camera and tune the look live from an effects panel.',
+    stack: ['Three.js', 'GLSL', 'Blender', 'Vite'],
+    image: '/img/cottage.webp',
+    gallery: [
+      { src: '/img/details/cottage-panel.webp', alt: 'Golden Hour look with the effects panel open' },
+      { src: '/img/details/cottage-morning.webp', alt: 'Cool Morning look from the side of the bridge' },
+    ],
+    links: { live: 'https://waterfall-cottage.vercel.app' },
+    features: [
+      'Pond and stream with planar reflection and flow-map motion',
+      'Volumetric light, bloom and four color grading styles',
+      'GPU particles: spray, mist, chimney smoke, fireflies and falling leaves',
+      'Instanced grass and foliage that sway in the wind',
+      'Quality levels and a live effects panel built without a UI library',
+    ],
   },
   {
     slug: 'mrblackmaster-crm',
@@ -48,6 +78,17 @@ export const WORKS: Work[] = [
     links: { live: 'https://mrblackmaster.com' },
   },
   {
+    slug: 'biyron',
+    title: 'Biyron.uz',
+    category: 'AI',
+    tagline: 'AI-powered multilingual education platform.',
+    summary:
+      'AI-powered multilingual education platform. Teachers enter a topic; AI generates complete lessons with audio narration, vocabulary, reading, writing exercises and tests. Integrated payment via Click and Payme.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'AI', 'Click', 'Payme'],
+    image: '/img/biyron.webp',
+    links: { live: 'https://biyron.uz' },
+  },
+  {
     slug: 'nova-3d',
     title: 'Nova 3D',
     category: '3D & Motion',
@@ -57,17 +98,6 @@ export const WORKS: Work[] = [
     stack: ['Three.js', 'React Three Fiber', 'Framer Motion', 'WebGL'],
     image: '/img/nova.webp',
     links: { live: 'https://nova-3-d.vercel.app' },
-  },
-  {
-    slug: 'tezku',
-    title: 'Tezku.uz',
-    category: 'Web Apps',
-    tagline: 'Phone marketplace for sellers and buyers.',
-    summary:
-      'Phone marketplace where sellers list products and buyers browse, save listings and contact sellers directly.',
-    stack: ['Next.js', 'Supabase', 'Payment'],
-    image: '/img/tezku.webp',
-    links: { live: 'https://tezku.uz' },
   },
   {
     slug: 'prismsync',

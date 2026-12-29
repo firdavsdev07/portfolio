@@ -9,11 +9,11 @@ pnpm only (never npm/yarn).
 ```bash
 pnpm dev        # Vite dev server → http://localhost:5173
 pnpm build      # tsc -b (type check) + vite build — must pass with zero TS errors
-pnpm lint       # oxlint (config: .oxlintrc.json)
+pnpm lint       # oxlint (default rules; no config file)
 pnpm preview    # serve the production build
-pnpm trace      # re-trace public/img/silhouette-white.webp → src/data/silhouette.ts (generated, don't hand-edit)
-pnpm sfx        # regenerate public/audio/*.mp3 with ffmpeg (needs ffmpeg + libmp3lame)
 ```
+
+`package.json` also defines `trace` and `sfx`, but `scripts/` is not in the repo, so both fail. `src/data/silhouette.ts` is generated output (from `public/img/silhouette-white.webp`); don't hand-edit it.
 
 There is no test suite. Verification means `pnpm build`, `pnpm lint`, and checking the animations in a real browser (1440×900 and 375×812). Code that compiles is not proof an animation works — check end states, since background tabs may throttle animations.
 
@@ -21,13 +21,11 @@ There is no test suite. Verification means `pnpm build`, `pnpm lint`, and checki
 
 Kinetic single-page portfolio: Vite + React 19 + TypeScript, react-router-dom, GSAP + ScrollTrigger, Lenis smooth scroll. No CSS framework or UI kit — all styling is in `src/index.css` with design tokens at the top (single accent: `--violet`). All copy, résumé data (experience, education, skills) and projects live in `src/data/site.ts` and `src/data/works.ts` (real content for Firdavs Normurodov); components should hold only UI labels. Optional `Work` fields (year, duration, challenge, results, gallery) render only when set — don't invent metrics to fill them. The résumé PDF is `public/resume.pdf`.
 
-`docs/BUILD_PROMPT.md` is the full design/motion spec (timings for every intro beat, per-section behaviour). Consult it before changing any animation.
-
 ### Scroll / animation plumbing
 - `src/lib/scroll.ts` is the Lenis ↔ ScrollTrigger glue. `initScroll()` runs in `main.tsx` **before** React renders (child layout effects run before parent effects, and the intro locks scroll on mount). Lenis is driven by `gsap.ticker`, and `lenis.resize()` is called on every ScrollTrigger refresh — otherwise Lenis keeps a stale scroll limit and `scrollTo()` clamps to the top. Use `scrollToTarget()` / `lockScroll()` rather than touching Lenis or `window.scrollTo` directly.
 - **No `<React.StrictMode>`** — its double mount replays the GSAP intro.
 - `App.tsx` calls `ScrollTrigger.refresh()` after route changes and window load because images/fonts shift pin positions.
-- Home section order: Hero → About (résumé, styled as frames + an inspector panel) → Toggle → Services → Process (all pinned + scrubbed) → Stack → Works → Contact.
+- Home section order: Hero → About (résumé, styled as frames + an inspector panel) → Toggle → Services → Process → Stack → Works → Contact. Only Toggle, Services and Process are pinned + scrubbed.
 
 ### HUD ("Chrome") theming
 `components/Chrome.tsx` is the fixed four-corner HUD. Its colour is `body[data-chrome=light|dark]`, set via `setChrome()`. Only *entering* a section sets it; pinned sections set it from `onUpdate` guarded by `self.isActive`; non-pinned sections use `chromeOnEnter()`. `body[data-intro]` (`playing`/`done`) and `body[data-page=work]` also affect the HUD.
@@ -49,4 +47,4 @@ Kinetic single-page portfolio: Vite + React 19 + TypeScript, react-router-dom, G
 6. Call `ScrollTrigger.refresh()` after layout changes (image loads, Works filter changes).
 
 ## Assets
-`public/img/` and `public/audio/` are served at runtime. `docs/assets/` is a duplicate asset pack for the build prompt; `docs/screenshots/` are README images. Deploys need an SPA fallback so `/works/:slug` resolves to `index.html`.
+`public/img/` and `public/audio/` are served at runtime. `README.md` links to a `docs/` folder that is not in the repo. Deploys need an SPA fallback so `/works/:slug` resolves to `index.html`.

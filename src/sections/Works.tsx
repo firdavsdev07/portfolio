@@ -50,48 +50,51 @@ export default function Works() {
   return (
     <section className="works" id="works" ref={root} aria-label="Selected works">
       <header className="works-head">
-        <p className="eyebrow">(Selected works)</p>
-        <h2 className="works-title">
-          Works<sup>{String(WORKS.length).padStart(2, '0')}</sup>
-        </h2>
-        <p className="works-sub">
-          Products I designed, built and shipped. Open any project for the full story.
-        </p>
+        <div>
+          <p className="eyebrow">(Selected works)</p>
+          <h2 className="works-title">
+            Works<sup>{String(WORKS.length).padStart(2, '0')}</sup>
+          </h2>
+          <p className="works-sub">Products I designed, built and shipped.</p>
+        </div>
+
+        <div className="filters" role="tablist" aria-label="Filter works by category">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              role="tab"
+              aria-selected={filter === c}
+              className={`chip${filter === c ? ' on' : ''}`}
+              onClick={() => {
+                setFilter(c)
+                play('pop', 0.35)
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
       </header>
 
-      <div className="filters" role="tablist" aria-label="Filter works by category">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c}
-            type="button"
-            role="tab"
-            aria-selected={filter === c}
-            className={`chip${filter === c ? ' on' : ''}`}
-            onClick={() => {
-              setFilter(c)
-              play('pop', 0.35)
-            }}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid">
+      {/* six cards sit three to a row; smaller filtered lists use two columns */}
+      <div className={`grid${list.length > 4 ? ' thirds' : ''}`}>
         {list.map((w) => (
           <GoLink key={w.slug} to={`/works/${w.slug}`} className="card" data-cursor="View">
             <div className="card-media">
-              <img src={w.image} alt={`${w.title} — ${w.tagline}`} width={1600} height={800} loading="lazy" />
+              <img src={w.image} alt="" width={1600} height={800} loading="lazy" />
             </div>
             <div className="card-info">
-              <span className="card-n">{String(WORKS.indexOf(w) + 1).padStart(2, '0')}</span>
-              <div className="card-text">
+              <div className="card-title">
                 <h3>{w.title}</h3>
-                <p>{w.tagline}</p>
+                <span className="card-arrow" aria-hidden>
+                  ↗
+                </span>
               </div>
+              <p>{w.tagline}</p>
               <div className="card-meta">
                 <span className="pill">{w.category}</span>
-                {w.year && <span>{w.year}</span>}
+                <span>{w.stack.slice(0, 3).join(' · ')}</span>
               </div>
             </div>
           </GoLink>
